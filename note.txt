@@ -1,0 +1,106 @@
+Three exact minimum lengths for|four-dimensional codes over GF(8)
+We determine three entries in the minimum-length problem for linear codes. Projecting a hypothetical code from each generator point gives planar arcs. An incidence identity limits how many planes their line spectra can require. At length 43 a published classification settles the question directly. At lengths 26 and 34 we give reproducible finite searches, including a separate reconstruction argument at length 34.
+#Theorem 1   /   Exact values
+Let n₈(k,d) denote the least length of a linear code of dimension k over GF(8) with minimum Hamming distance at least d. Let d₈(n,k) be the maximum minimum distance for fixed length and dimension. The following results apply without symmetry assumptions.
+|H100~Distance d|130~Prior interval [1]|114~n₈(4,d)|157~Equivalent result
+| 100~21|130~26 to 27|114~27|157~d₈(26,4) = 20
+| 100~28|130~34 to 35|114~35|157~d₈(34,4) = 27
+| 100~36|130~43 to 44|114~44|157~d₈(43,4) = 35
+-
+Each row excludes the shorter length. The accompanying matrices verify the longer length, and puncturing once gives the lower bound in the last column. The constructions come from existing tables [2]. The contribution under examination is the nonexistence argument.
+#1   /   From a code to a cap
+Write (n,d) for one of (26,21), (34,28), (43,36), and put h = n − d. Each n equals the Griesmer sum of the four terms obtained by rounding d, d/8, d/64 and d/512 up to integers. Thus a putative code has no identically zero coordinate. Its generator columns give n points, initially with multiplicities, in PG(3,8). Every plane contains at most h columns since its defining nonzero functional gives a word of weight at least d.
+If a line contains s columns, summing over the nine planes through it gives
+=n + 8s  ≤  9h.     In each of the three cases this forces s ≤ 2.
+A repeated point and any other point would violate this bound. The set therefore has distinct points with no three collinear. Such a set is called a cap. Write S for this cap.
+>Scope. The three intervals are recorded in Maruta’s table as consulted on 16 December 2026. This note does not establish priority, and the computations have not received external review.
+===
+2   /   Counting planes from projections
+Project S from P in S into the quotient plane PG(2,8). Its image A consists of m = n − 1 distinct points. A plane through P containing j + 1 points of S corresponds to a line containing j points of A. Thus each line meets A in at most r = h − 1 points. Let aⱼ count lines with exactly j points of A, including empty lines. Call the resulting tuple the spectrum.
+#A local count with a global bound
+Give P a share 1/k of each plane through it that contains k cap points. Its total share is C(P) = ∑ aⱼ/(j + 1). Every nonempty plane contributes exactly one across all its points. There are 585 planes in PG(3,8), so
+=∑ C(P)  =  number of planes meeting S  ≤  585.
+All sums over P here run over S. Counting lines, point-line incidences and pairs of points of A yields the three checks below. The sums run over 0 ≤ j ≤ r.
+=∑ aⱼ = 73,          ∑ j aⱼ = 9m,          ∑ j(j − 1) aⱼ = m(m − 1).
+#3   /   The length-43 case
+Now m = 42 and r = 6. The projected arc attains six on a line since the nine lines through any of its points could otherwise cover at most 37 points. Betten, Cheon, Kim and Maruta [3, Theorem 1 and Table 1] classify the arcs. Their five classes have four spectra, also listed in [4, Table 2]. Substitution gives the following shares.
+|H118~Case in [3]|264~Spectrum (a₀, … , a₆)|119~C(P)
+| 118~72|264~(2, 0, 3, 0, 18, 0, 50)|119~481/35
+| 118~88|264~(3, 0, 0, 0, 21, 0, 49)|119~71/5
+| 118~95|264~(3, 0, 0, 7, 0, 21, 42)|119~57/4
+| 118~108|264~(4, 0, 0, 0, 6, 24, 39)|119~517/35
+-
+Even the least share gives 43 × 481/35 = 20683/35, strictly greater than 585. Equivalently, at least 591 nonempty planes would be necessary. This proves nonexistence at length 43.
+>In the next two cases moments.py enumerates nonnegative integer spectra by fixing the first r − 2 counts and solving the three displayed equations for the last three. Extra restrictions used to filter this list are proved below.
+===
+4   /   The length-26 case
+Here m = 25 and r = 4. Call the lines meeting A in zero or one point sparse. Write e = a₀, t = a₁ and b = e + t. On the nine lines through a point of A the deficits 4 − j sum to 36 − (25 + 8) = 3. Thus a point lies on at most one sparse line or 2-secant combined. In particular t + 2a₂ ≤ 25. At an exterior point the deficits sum to 11, so at most three sparse lines concur.
+If t is positive, each tangent meets the other sparse lines at its eight exterior points, at most two others per point. Thus b ≤ 17. For t = 0 the same bound follows by intersecting an empty line with the others, since three empty lines cannot concur.
+#Spectra that could defeat the share bound
+Some projection must have 26 C(P) ≤ 585. The moments with the preceding restrictions leave exactly six tuples (a₀, … , a₄).
+|H82~b|419~Possible spectra
+| 82~14|419~(5, 9, 6, 8, 45)
+| 82~15|419~(4, 11, 6, 6, 46)
+| 82~16|419~(3, 13, 6, 4, 47)     (4, 12, 3, 9, 45)
+| 82~17|419~(3, 14, 3, 7, 46)     (4, 13, 0, 12, 44)
+-
+#Exhaustion in the dual plane
+The b sparse lines give b dual points with at most three on a line. Through any selected point, the nine lines carry at least 13 further points. Hence two lines through it each carry two further points. Use the common point and one more from each triple as a projective basis. Scaling basis vectors normalizes the five points to
+=(1,0,0),     (0,1,0),     (1,1,0),     (0,0,1),     (1,0,1).
+The program dual.cpp extends this seed in increasing index order. Once a line has three points it forbids all further points on it. The search reaches 1,035,454 sets of size 14 and 51,874 of size 15, and none of size 16. Counts include equivalent sets.
+For each set of size 14 or 15, the program selects t of the sparse lines to be tangents. Their contact points must each lie on exactly one sparse line. The other 25 − t points must lie on none. It tests every such choice, stopping a branch when any line reaches five points or too few candidates remain. No completion exists. This excludes all six spectra.
+===
+5   /   The length-34 case
+Here m = 33 and r = 5. Deficits 5 − j at a point of A sum to four. A point on a 2-secant therefore lies on exactly one 4-secant and no other 2-secant. Thus 2a₂ ≤ 4a₄. With the moment equations this implies a₀ + a₁ ≥ 2 and, if a₁ = 0, C(P) ≥ 1037/60. Both arithmetic checks are in moments.py.
+#Enumerating projections with a tangent
+Place a tangent at infinity with its contact point in the horizontal direction. The eight horizontal affine rows each have four points since their total is 32 and each contains at most four. A second sparse line exists and is nonhorizontal. By a shear and translation put it at x = 0. If it has a contact point, translate its row to z = 0. Here z labels rows.
+The first row can be normalized under x scaling and simultaneous squaring of both coordinates. Each remaining row is a four-subset of the seven nonzero x-values. The program affine.cpp extends the rows, rejecting any sixth point on a nonhorizontal line or any future row with fewer than four available positions. It obtains the following spectra.
+|H84~Type|225~(a₀, … , a₅)|85~C(P)|107~Grids
+| 84~A|225~(4, 5, 0, 0, 28, 36)|85~181/10|107~1,890
+| 84~B|225~(0, 9, 0, 16, 0, 48)|85~33/2|107~70
+-
+>The first [33,3,28] entry of [4, Table 2, p. 9] prints the count 9 at index 0. That would give 288 incidences instead of 297. Index 1 agrees with the incidence equations and enumeration. We use our own search throughout this case.
+#Why all planes must be even
+There must be a B point since both other shares exceed 585/34. Its nine tangents in projection give nine distinct planes meeting S in exactly two points. No pair repeats because the corresponding projected points are distinct. The nine partners all have a tangent. If at most six points were B, at least four partners would be A, forcing a sum of at least
+=6 × 33/2 + 4 × 181/10 + 24 × 1037/60 = 2931/5 > 585.
+Thus at least seven points are B. No plane contains seven points, so choose four independent B points as coordinate vectors. Every plane through one of these points has even intersection with S, by the spectrum of B. The next page extends this parity to all planes.
+===
+6   /   Reconstructing the cap
+For a plane normal u, the parity of its intersection with S is represented over GF(8) by F(u) = ∑ (u · p)⁷, summing over representative columns p. This counts nonzero evaluations modulo two, and 34 is even. Every monomial in the expansion uses at most three variables since 7 = 1 + 2 + 4 and squaring is additive. For each coordinate set uᵢ = 0. The restriction vanishes by the four B points. Each variable has degree at most seven, so vanishing on the full field grid means the restricted polynomial is zero, by successive univariate interpolation. Every monomial misses a coordinate, hence F is zero. All planes are even and every projection is B since every line in it then has odd size.
+#Two projections of the same affine points
+Take a plane meeting S in exactly two points as the plane at infinity. Make the two points the x and y directions. Projection along each gives a B grid on (y,z) or (x,z). For every z the four x-values must be matched bijectively to the four y-values.
+The initial enumeration used a second tangent and a choice of row origin. To recover all grids up to x ↦ ax + bz + c with a nonzero, apply all three field automorphisms and all eight row translations to the enumerated B grids, reducing each by those x changes. This undoes the earlier normalization because a nonhorizontal tangent has equation x = bz + c. The result has 168 grids. The y changes are independent. Simultaneous row changes z ↦ uz + v with u nonzero reduce the first grid to three representatives, leaving 504 ordered pairs to check.
+#Matching four rows against four
+Test all 24 bijections per row and discard collinear triples. For the remaining options record one parity bit per plane
+=x + sy + tz = b,       s ≠ 0,       t,b in GF(8).     There are 448 bits.
+These planes avoid both points at infinity. The other planes are already controlled by the grids. The bitwise sums modulo two of rows 0 to 3 and rows 4 to 7 must agree. Sort one list by its first 64 bits, look up each complementary half, and check the full signature on every key match. No probabilistic pruning occurs.
+The search finds 10,681,260 parity-compatible assignments over the 504 pairs, with equivalences retained. Every assignment puts more than six points in some plane. This final contradiction proves the remaining nonexistence claim.
+===
+7   /   Witnesses and consequences
+We use the quasi-cyclic constructions listed in [2]. Write w³ = w + 1. A digit with binary bits b₂b₁b₀ represents b₀ + b₁w + b₂w². The matrices below generate codes of the longer lengths. Delete the last column of each for the shorter length. Direct evaluation of all 4,095 nonzero messages for each matrix verifies both dimension and minimum distance.
+!G27
+!    671626152111576677517262147
+!    167162675211157667751626214
+!    616716257521111766775762621
+!    261671615752115176677476262
+!G35
+!    35452233304115441040076203533020674
+!    13545223330413544104007620353302067
+!    11354522333040354410400762535330206
+!    41135452233302035441040076153533020
+!G44
+!    11521200102011431110131014501113136012571145
+!    21150120010231140111013101453111013671255114
+!    52110012201043111011101350141311601357124511
+!    15212001020114311101310145011131360125711451
+-
+#Consequences
+For d in {21, 28, 36} write n = n₈(4,d) − 1. Every hypothetical [n + 2, 5, ≥d] code over GF(8) is projective. Indeed two dependent columns admit a four-dimensional message subspace killing both. Restrict to it and delete the two positions, contradicting Theorem 1. This includes [45,5,36] but does not decide its existence.
+More generally let k ≥ 4 and let D be positive with D/8^(k−4) rounding up to 21, 28 or 36. The minimum length exceeds the Griesmer bound by at least one. If equality held, deleting the support of a minimum word would give a code of dimension k − 1 and distance at least D/8 rounded up. To see this, average over multiples of the minimum word in each nonzero coset. Inside its support the mean weight is 7D/8. The outside weight is constant and hence positive. Equality in the Griesmer sum forces equality at each step. Iterate down to dimension four.
+#References and reproducibility
+@1   T. Maruta, Bounds for linear [n,4,d] codes over GF(8), rows 21, 28, 36.|https://mars39.lomo.jp/opu/bound8_4.htm
+@2   M. Grassl, CodeTables, GF(8) constructions at lengths 26, 35 and 43.|https://www.codetables.de/BKLC/
+@3   A. Betten, E. J. Cheon, S. J. Kim and T. Maruta, The classification of (42,6)₈ arcs (2011).|https://doi.org/10.3934/amc.2011.5.209
+@4   R. Kanazawa and T. Maruta, On optimal linear codes over F₈ (2011), Table 2.|https://doi.org/10.37236/521
+-
+>Run bash replay.sh in the supplementary directory using Python 3 and GNU C++17. It checks the arithmetic, matrices and searches against their logs. Reference [3] is an external theorem used at length 43. The replay checks its numerical consequences and does not reclassify the arcs.
