@@ -41,3 +41,9 @@ The literature check included these tables, searches by code parameters, finite-
 ## Editing the note
 
 The text is in note.txt. The optional layout script uses ReportLab and the system DejaVu fonts. To regenerate the PDF with the Python package installed, run `python3 paper.py`. Regeneration is unnecessary for proof replay and may change the PDF checksum.
+
+## An infinite hierarchy of distance reconstruction
+
+[Research draft](distance-hierarchy/hierarchy.pdf) · [Matrices and checks](distance-hierarchy/README.md) · [Related work and novelty assessment](distance-hierarchy/literature.md)
+
+Two optimal 64-word codes agree on every pair at distances 16 and 17. Distance 18 separates them under every relabeling. The draft constructs such pairs at arbitrary depth and gives sharp minimum lengths in dimension two.

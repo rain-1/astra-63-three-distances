@@ -1,0 +1,16 @@
+r 1 levels 1 isomorphic True orders 1764 1764
+r 1 levels 2 isomorphic False orders 588 294
+r 2 levels 1 isomorphic True orders 5376 5376
+r 2 levels 2 isomorphic True orders 1344 1344
+r 2 levels 3 isomorphic False orders 1344 1344
+r 3 levels 1 isomorphic True orders 2420 2420
+r 3 levels 2 isomorphic True orders 1210 1210
+r 3 levels 3 isomorphic True orders 1210 1210
+r 3 levels 4 isomorphic False orders 1210 1210
+r 4 levels 1 isomorphic True orders 30720 30720
+r 4 levels 2 isomorphic True orders 15360 15360
+r 4 levels 3 isomorphic True orders 7680 7680
+r 4 levels 4 isomorphic True orders 3840 3840
+r 4 levels 5 isomorphic False orders 3840 3840
+extra symmetry 2 True 2420 2420
+extra symmetry 3 False 1210 2420
