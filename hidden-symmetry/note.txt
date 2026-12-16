@@ -1,0 +1,153 @@
+Hidden symmetry in optimal codes|over GF(8)
+Suppose all we know about a code is which of its 4,096 words are nearest neighbors. How much of its geometry survives? In three families, every symmetry of this graph preserves all distances. At length 34, one neighborhood distinguishes 11,196 codes with just 78 weight distributions. Page 8 gives a simple test.
+#Theorem 1   /   Counting metric spaces
+Let G29, G39 and G44 be the matrices on page 9. For each row below, retain any n columns of the parent. Two resulting codes are identified if some bijection of their words preserves every pairwise Hamming distance. The table gives the exact number of classes within each family. The last column counts the largest number of classes sharing one weight distribution.
+|H74~Parent|54~n|55~d|100~Classes|111~Distributions|107~Largest tie
+| 74~G29|54~26|55~20|100~522|111~249|107~12
+| 74~|54~27|55~21|100~58|111~39|107~5
+| 74~|54~28|55~22|100~5|111~5|107~1
+| 74~|54~29|55~23|100~1|111~1|107~1
+| 74~G39|54~34|55~27|100~11,196|111~78|107~1,318
+| 74~|54~35|55~28|100~1,638|111~22|107~443
+| 74~|54~36|55~29|100~190|111~6|107~80
+| 74~|54~37|55~30|100~20|111~2|107~12
+| 74~|54~38|55~31|100~2|111~1|107~2
+| 74~|54~39|55~32|100~1|111~1|107~1
+| 74~G44|54~43|55~35|100~11|111~8|107~3
+| 74~|54~44|55~36|100~1|111~1|107~1
+-
+#Why these distances are optimal
+Each code has dimension four over GF(8). Deleting one column reduces the minimum distance by at most one. The three parent distances give the displayed lower bounds. Any improvement, even from a different linear code, would persist on deleting enough columns to reach length 26, 34 or 43. The distance stays positive, so the dimension remains four. This contradicts the corresponding upper bound in [1].
+>Scope. The counts are lower bounds for the collection of all optimal linear codes. The census and isometry proofs are independent of [1]. Optimality uses its computer-assisted results. This is a research draft without external review or a claim of priority.
+===
+Two codes with the same distance counts
+Delete column 1 of G39 in one experiment and column 14 in another. From any word in either code, the numbers of words at each distance are identical.
+|H101~Distance|80~0|80~31|80~32|80~35|80~36
+| 101~Words|80~1|80~1,568|80~343|80~2,016|80~168
+-
+#Look at triples of coordinates
+Join two columns if a third lies in their span. For example, columns 2 and 33 span column 34. You can see the dependence in the codewords. Just 64 of the 512 possible triples of symbols occur in these three positions.
+Each of the two graphs has fourteen vertices of degree 12 and twenty-four of degree 14. Keep just the fourteen of degree 12 and the edges between them. How many of these neighbors can a single retained vertex have?
+%
+>Numbers are the original column positions. The orange edges show the neighbors of column 33 among the fourteen selected vertices. Crossings without a dot have no meaning.
+#Four versus eight
+On the left, no vertex has more than four neighbors in this picture. On the right, column 33 has eight. Page 3 proves that this maximum can be read from the distances alone, even if the bijection of words can rearrange the entire code arbitrarily.
+At length 34, degrees alone give 1,534 different results. Including the degrees of each vertex’s neighbors separates all 11,196 codes.
+===
+What the distances reveal
+#The column space inside the distance table
+Write F = GF(8), V = F⁴ and S for the set of projective columns of the generator. Each point is represented by a nonzero vector. All are distinct up to scaling. Index the words by messages x in V, so that symbol s is x·s. Let D be their real distance matrix. The characters χᵤ(x) = (−1) raised to Tr(u·x), with Tr(t) = t + t² + t⁴, form an orthogonal basis by character cancellation. For each coordinate,
+=1{(x − y)·s = 0}  =  (1/8) ∑ over a in F of χₐₛ(x) χₐₛ(y).
+Subtract the sum of these indicators from the constant matrix with all entries n. Thus the −512 eigenspace of D is spanned precisely by χᵤ for u in U, the union of the seven nonzero multiples of each column. Its orthogonal projector P is determined by D. An isometry just permutes its rows and columns together.
+#For G39 and its descendants
+Every line has at most three parent points. If it has l, the nine planes through it give 39 + 8l ≤ 9 × 7 by counting each point outside it once. The bound persists after deletions. Use the column graph on page 2. For any subset T of U, let P(T) project onto its characters. Multiply P and P(T) entry by entry. The eigenvalue at χᵤ, multiplied by 4,096, is
+=number of pairs (a,b) in U × T with a + b = u.
+Indeed P(T) is the sum of the outer products of its characters divided by 4,096, and characters multiply by adding indices. Take T = U and u on a column s. Six pairs are on s itself. Every neighbor of s gives one more pair, with b on that neighbor and a on the unique third point. Each choice of two distinct directions gives unique coefficients.
+The eigenspaces on the range of P therefore give intrinsic projectors for each degree. Now take T to be all directions of degree j. The count at s is its number of neighbors of degree j, plus six if s has degree j. All these matrices are diagonal in the character basis. Their simultaneous eigenspaces recover the multiset of the resulting tuples, each repeated seven times. Iterating with any previously distinguished classes gives further partitions of the columns.
+#For G29, G44 and their descendants
+Let aⱼ count planes meeting S in j points and bⱼ(u) those through u. The matrix indicating distance n − j has eigenvalue 8bⱼ(u) − aⱼ at χᵤ. Each such plane contributes the character sum over the seven nonzero multiples of its normal, equal to 7 or −1. Its aⱼ is the row sum divided by seven. The joint eigenvalues on the range of P thus recover the multiset of column profiles (bⱼ), which separates all representatives at each of these lengths.
+===
+Why there are 11,196 classes
+#Geometry of a generator matrix
+A nonzero message vanishes on a plane of PG(3,8). Conversely, each plane comes from seven messages. There are (8⁴ − 1)/7 = 585 planes. If the largest plane section has size h, the minimum distance is n − h. The following counts are in order from empty sections through size h. A column symmetry is a projective semilinear transformation preserving the set of points.
+|H80~Parent|67~h|253~Plane counts|101~Group order
+| 80~G29|67~6|253~22, 52, 91, 112, 112, 77, 119|101~7
+| 80~G39|67~7|253~0, 0, 0, 312, 0, 0, 0, 273|101~52
+| 80~G44|67~8|253~4, 0, 76, 0, 167, 0, 156, 0, 182|101~4
+-
+#Exhausting the symmetries
+Fix a frame of five columns. The first four form a basis, rescaled so their sum is the fifth. An image frame and a choice of field map t ↦ t, t² or t⁴ determine a unique projective semilinear map. We test every candidate on the whole parent. For speed, color each ordered pair by the sorted sizes of the plane sections containing both points. Twice refine each color by adjoining the multiset of color pairs through an intermediate column. Every symmetry preserves these colors, so discarding inconsistent frame images is exact.
+All surviving maps have trivial field component. G29 has a cyclic group of order seven fixing its last column. G44 has a cyclic group of order four with eleven orbits of size four. G39 has generators a, b of orders 13 and 4 with ba = a⁵b. Their subgroups have trivial intersection and together give 52 maps.
+#Two counts of the same orbits
+For G39 the identity fixes all 575,757 five-element deletion sets. Each of 13 involutions has three fixed points and 18 pairs. A fixed deletion uses one singleton and two pairs, or three singletons and one pair. Each of 26 elements of order four has one singleton, one pair and nine cycles of length four. The 12 elements of order 13 fix no deletion of size five. Averaging gives
+=(575,757 + 13 × (3 × 153 + 18) + 26 × 9) / 52  =  11,196.
+For every row of Theorem 1, census.py also partitions the subsets directly and checks the count by this averaging method. Deletions in the same orbit give isometric codes. The invariants on page 3 are distinct on the representatives, proving the reverse implication. The verification compares exact tuples, without rounding.
+===
+Can we put the missing columns back?
+#Theorem 2   /   Unique completion
+Fix the remaining columns as projective points. Delete any r columns, up to and including the threshold below. There is exactly one multiset of r projective columns restoring the parent length and distance. This statement allows repetitions. Column order and nonzero scalings are immaterial.
+|H75~Parent|94~Threshold|146~Exceptional sets|186~Example of a first alternative
+| 75~G29|94~3|146~91|186~Delete 3, 8, 9. Add 1372.
+| 75~G39|94~7|146~148,096|186~Delete 1–6, 9. Add 1122.
+| 75~G44|94~4|146~96|186~Delete 1, 4, 17, 18. Add 1176.
+-
+Exceptional sets allow one point outside the parent, written in the digit encoding on page 9. The threshold is the first deletion size allowing this. Even then, full completion forces the original points.
+#A finite covering proof
+Fix a proposed point p. List all planes through p that already have h parent points. Intersect each with the parent to get a list of subsets. To insert p, we must delete at least one member of every subset. This condition suffices because all the other planes through p have room. When p is a retained parent point, forbid deleting p so the proposed insertion really tests a repetition.
+The search in repairs.cpp branches on the first selected member of an uncovered subset, excluding earlier members on that branch. Stop when all subsets are hit or the budget runs out. If a deletion hits at most m remaining subsets, k moves cannot hit more than km. This pruning preserves every minimum solution, counted once per p.
+No solution occurs below the threshold. At the threshold the alternatives are all outside the parent. G29 and G44 each allow one alternative per exceptional set. For G39, respectively 146,536, 1,482, 52 and 26 deletion sets permit one, two, three and four alternatives.
+#Why a full replacement still fails
+Cancel all common points of an alternative parent and the original, counting multiplicity. A nonempty exchange needs at least the threshold number of removals, hence exactly that many. For each permitted new point, its multiplicity is at most the smallest remaining capacity over the planes through it. For every exceptional set the sum of these upper bounds is strictly below the number removed, as checked by the same search. This excludes every such exchange.
+>In particular, every projective semilinear symmetry of a punctured set here extends to its parent. Applying it to the original completion must give that same unique completion.
+===
+All symmetries of the distance table
+#Theorem 3   /   An extension property
+For every representative in Theorem 1, every distance-preserving permutation of its words is affine linear on the four message coordinates over GF(8). If the projective stabilizer of the columns has order g, the full metric group has order 4,096 × 7 × g. In fact the word permutation extends to an isometry of the ambient Hamming space.
+#Step 1   /   Recognize coordinate partitions
+First exclude G39 itself, handled on page 7. Use the intrinsic partitions on page 3, iterating the neighbor refinement until stable for the punctures of G39. Consider a class B of columns in which every subset of at most four is independent. The sum of constants and the range of its projector consists precisely of functions
+=f(x) = c + ∑ over s in B of fₛ(x·s),    each fₛ of mean zero.
+If f takes only values 0 and 1, at most one summand can be nonzero. To prove this, take distinct s,t with nonzero summands. Multiply f² = f by fₛ fₜ and average over messages. The right side gives zero by independence. On the left the sole surviving terms give 2 E(fₛ²) E(fₜ²) > 0 by independence of up to four symbols. This is impossible.
+A metric symmetry preserves this function space. So the indicator of one symbol in one column of B must map to a single-symbol indicator, since its mean is 1/8. The eight disjoint indicators from that column must all use the same new column, since symbols from different columns always co-occur. Thus the symmetry permutes the coordinate partitions in B.
+#Step 2   /   A frame forces additivity
+For each representative intrinsic.py finds among the recognized columns a frame and a sixth column with two distinct nonzero coefficients in that frame. Their images preserve ranks of subsets, since rank r gives exactly 8 to the power r distinct symbol tuples. Compose the symmetry with a translation so it fixes zero. Rescale the two frames as on page 4. In these bases the four output symbols are permutations of the corresponding inputs fixing zero. Their sum is a permutation of the input sum.
+Turning on one input at a time gives the same permutation σ everywhere. Turning on two gives σ(x + y) = σ(x) + σ(y). Rescale the sixth symbol on both sides so one coefficient is 1. Its permutation is again σ. Another coefficient gives σ(λx) = μσ(x) with λ outside {0,1}. Since λ generates GF(8) over GF(2), σ(x)/σ(1) is a field automorphism. Indeed it takes every polynomial in λ over GF(2) to the same polynomial in μ. This proves semilinearity.
+>For the length-34 representatives, the independence test recognizes at least 22 columns in every case. The argument only needs enough to exhibit the frame and sixth column.
+===
+The two-weight parent
+Every nonzero word of G39 has weight 32 or 36. The column graph here is regular, so the degree refinement cannot distinguish its vertices. We recover affine lines directly from the distance table.
+#A graph on the 4,096 words
+Join words at distance 32. Its adjacency matrix A has row sum 1,911. Through a point u there are 73 planes. If u is a column, the sum of their section sizes is 73 + 38 × 9. Otherwise it is 39 × 9. Since each size is 3 or 7, respectively 49 or 33 of these planes have size 7. Page 3 gives the two nonconstant eigenvalues 8 × 49 − 273 = 119 and 8 × 33 − 273 = −9. Hence, with J the all-ones matrix,
+=A² = 110 A + 1,071 I + 840 J.
+Consequently each adjacent pair has 950 common neighbors, and every other distinct pair has 840. The graph is strongly regular. Its automorphisms are exactly the metric symmetries because a nonedge between distinct words specifies distance 36.
+#Recovering lines by counting triples
+For distinct x,y,z let t(x,y,z) count their common neighbors. Color the pair x,y by its distance and the multiset of (D(x,z), D(y,z), t(x,y,z)) over all other z. This gives 14 colors. The order of x,y is immaterial by translation by x + y.
+Any three distinct points on a message line have the same color on all three pairs by translation and common scalar multiplication. They also have at least five other points joined to all three in that color. Enumerate triples passing both tests. Translate x to zero and scale y to its normalized representative. This leaves 585 choices for y, each with 4,094 possible z.
+Exactly 6,318 triples pass. For 3,510 of these, z is a multiple of y. The remaining 2,808 are noncollinear. The program lines.py checks that the pairs (common color, t) appearing in the two lists are disjoint. Thus every isometry preserves affine lines.
+#Completing Theorem 3
+An affine-line bijection fixing zero preserves planes, since two intersecting lines generate their plane by joining their points. It preserves parallelism as disjointness in a plane. Hence it sends parallel families of hyperplanes to parallel families. Apply the frame argument on page 6 to these partitions to get semilinearity.
+A semilinear isometry fixing zero preserves the projective columns by the character description of P on page 3, via its dual action. Page 5 extends that action to the parent, which has trivial field component. Conversely each projective stabilizer element has seven linear lifts acting by coordinate permutations and scalings on words. Allowing all translations proves Theorem 3. In particular this graph has 1,490,944 automorphisms.
+===
+How little information suffices?
+#Theorem 4   /   Nearest neighbors suffice
+Draw an edge between words exactly at minimum distance. Within any one row of Theorem 1, the resulting graphs distinguish all classes. Every automorphism of each graph preserves the entire Hamming distance matrix. Thus any graph isomorphism between two examples in that row is an isometry.
+#A short test you can do without the coordinate geometry
+Choose any word x. List all its nearest neighbors. For each listed word y, count the words that are nearest neighbors of both x and y. Sort the counts. Translations show why the choice of x is immaterial. Here is the result for the two examples on page 2, written as multiplicities.
+|H95~Shared|58~608|58~616|58~624|58~632|58~640|58~648|58~656
+| 95~Delete 1|58~0|58~0|58~280|58~532|58~476|58~252|58~28
+| 95~Delete 14|58~14|58~14|58~252|58~490|58~504|58~280|58~14
+-
+Each row sums to 1,568. Only the second example has a nearest pair with 608 common nearest neighbors. The program pairs.cpp computes these lists for every representative, and checks that all lists within each length are distinct. This gives a second separation proof for Theorem 1, using only one neighborhood of each graph.
+#Why every distance is preserved
+Let A be the adjacency matrix and B = A². Its entry B(x,y) counts common neighbors. Form two more matrices by squaring and cubing the individual entries of B. All three matrices A, B taken entrywise squared, and B taken entrywise cubed are determined by the graph. They depend only on x − y, so the characters of page 3 simultaneously diagonalize them.
+For each nonconstant character, record its three eigenvalues. The exact check in pairs.cpp gives the following separation for every representative. No triple recorded for a direction inside U occurs for a direction outside U. Any graph automorphism preserves the constants and each joint eigenspace. Consequently it preserves the projector P of page 3 and hence
+=D = (7n/8) J − 512 P.
+This shows the automorphism assertion. For two isomorphic graphs at the same length the lists force the same orbit, so one isometry already exists. Composing with its inverse reduces any other graph isomorphism to an automorphism.
+>Computation. The Walsh transform of the first row gives all eigenvalues. Transforming its pointwise square back gives the first row of B. The binary index for each field character comes from evaluating the trace pairing on the twelve binary basis vectors. All comparisons use integers.
+===
+Matrices and computational checks
+#Reconstructing the families
+A digit with binary bits b₀, b₁, b₂ represents b₀ + b₁w + b₂w² with w³ = w + 1. Read each group of four lines as a generator. Coordinate numbers start at 1. G28, G39 and G44 come from quasi-cyclic constructions recorded in [2–4]. Of all 585 projective points, exactly one can be appended to G28 keeping the plane maximum at six. It is the final column 1576 of G29.
+!G29    67162615211157667751726214761
+!       16716267521115766775162621475
+!       61671625752111176677576262147
+!       26167161575211517667747626216
+-
+!G39    354522333041154410400762035330206745153
+!       135452233304135441040076203533020674515
+!       113545223330403544104007625353302067451
+!       411354522333020354410400761535330206745
+-
+!G44    11521200102011431110131014501113136012571145
+!       21150120010231140111013101453111013671255114
+!       52110012201043111011101350141311601357124511
+!       15212001020114311101310145011131360125711451
+-
+#Back to the original examples
+The six matrices of [1] are prefixes of these parents. At lengths 26, 27, 34, 35, 43 and 44 their projective stabilizer orders are 1, 1, 2, 2, 1 and 4. Among the 11,196 length-34 classes, 10,953 have order one, 234 have order two and nine have order four. The original length-34 example shares its weight distribution with 65 other classes. A different group of 1,318 classes has counts 672, 833, 336, 70, 1,428, 672, 84 and 0 at weights 27 through 34.
+#Replaying the proofs
+Run bash replay.sh with Python 3.10 or newer and GNU C++17. It regenerates all twelve CSV files and compares them and the logs with the supplied copies. To print the first representative of length 34, run python3 make.py 34 1. Files classes-N.csv record the one-based deletions, orbit sizes, projective stabilizer orders, prefix markers and nonzero weight counts.
+#Sources
+@1   Three exact minimum lengths for four-dimensional codes over GF(8), v1.0.|https://github.com/rain-1/astra-63-three-distances/releases/tag/v1.0
+@2   M. Grassl, CodeTables, GF(8), length 26, dimension 4.|https://www.codetables.de/BKLC/BKLC.php?q=8&n=26&k=4
+@3   M. Grassl, CodeTables, GF(8), length 35, dimension 4.|https://www.codetables.de/BKLC/BKLC.php?q=8&n=35&k=4
+@4   M. Grassl, CodeTables, GF(8), length 43, dimension 4.|https://www.codetables.de/BKLC/BKLC.php?q=8&n=43&k=4

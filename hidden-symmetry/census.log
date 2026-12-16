@@ -1,0 +1,25 @@
+parent 29 planes (22, 52, 91, 112, 112, 77, 119) group 7
+1 elements [(1, 29)]
+6 elements [(1, 1), (7, 4)]
+29 d 23 classes 1 spectra 1 largest 1 groups [(7, 1)] prefix stab 7
+28 d 22 classes 5 spectra 5 largest 1 groups [(1, 4), (7, 1)] prefix stab 7
+27 d 21 classes 58 spectra 39 largest 5 groups [(1, 58)] prefix stab 1
+26 d 20 classes 522 spectra 249 largest 12 groups [(1, 522)] prefix stab 1
+parent 39 planes (0, 0, 0, 312, 0, 0, 0, 273) group 52
+1 elements [(1, 39)]
+13 elements [(1, 3), (2, 18)]
+26 elements [(1, 1), (2, 1), (4, 9)]
+12 elements [(13, 3)]
+conjugation exponent 5
+39 d 32 classes 1 spectra 1 largest 1 groups [(52, 1)] prefix stab 52
+38 d 31 classes 2 spectra 1 largest 2 groups [(2, 1), (4, 1)] prefix stab 2
+37 d 30 classes 20 spectra 2 largest 12 groups [(1, 9), (2, 10), (4, 1)] prefix stab 2
+36 d 29 classes 190 spectra 6 largest 80 groups [(1, 162), (2, 27), (4, 1)] prefix stab 2
+35 d 28 classes 1638 spectra 22 largest 443 groups [(1, 1530), (2, 99), (4, 9)] prefix stab 2
+34 d 27 classes 11196 spectra 78 largest 1318 groups [(1, 10953), (2, 234), (4, 9)] prefix stab 2
+parent 44 planes (4, 0, 76, 0, 167, 0, 156, 0, 182) group 4
+1 elements [(1, 44)]
+1 elements [(2, 22)]
+2 elements [(4, 11)]
+44 d 36 classes 1 spectra 1 largest 1 groups [(4, 1)] prefix stab 4
+43 d 35 classes 11 spectra 8 largest 3 groups [(1, 11)] prefix stab 1

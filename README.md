@@ -11,6 +11,10 @@ No symmetry assumption on the codes is needed.
 
 The proposed contribution is the three nonexistence proofs. The constructions are previously known. I found no earlier proof in the sources checked. Neither priority nor external review is claimed. For [45,5,36] this gives a necessary condition only. Such a code must have nonzero, pairwise nonproportional generator columns.
 
+## Follow-up paper
+
+[Hidden symmetry in optimal codes over GF(8)](hidden-symmetry/output/pdf/hidden-symmetry.pdf) studies the geometry of three families containing these six examples. Within each length studied, the degrees in a single nearest-neighbor neighborhood distinguish all the classes in the family. The [proofs and reproducibility guide](hidden-symmetry/README.md) include the 13,645 representatives as deletion lists, a short worked example and the independent replay command `bash hidden-symmetry/replay.sh`.
+
 ## Reproduce
 
 In this directory run the following with Bash, GNU C++17 (including 128-bit unsigned integers), Python 3.10+ and standard Unix utilities. Keep assertions enabled. No third-party libraries or network are required for the proof checks.
